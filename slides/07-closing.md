@@ -29,7 +29,7 @@
 ### 正文要点
 - Q&A：欢迎就决策框架、自定义 subagent、实战场景提问
 - 资源一：labuladong《Sub Agent：上下文管理的艺术》 https://labuladong.online/zh/ai-coding/basics/sub-agent/
-- 资源二：ClaudeCode 文档 -- `.claude/agents/` 目录自定义 agent
+- 资源二：ClaudeCode 文档 -- `.claude/agents/` 目录自定义 agent https://docs.claude.com/en/docs/claude-code/sub-agents
 - 后续：接下来是实战案例演示（Slide 23+），把决策框架落到真实操作
 
 ### 案例 / 代码
@@ -38,4 +38,5 @@
 ### 讲者备注
 - 留时间答疑，重点引导听众把自己的工作场景套进决策对照表
 - 资源链接投到屏幕上，方便会后查阅
+- 链接以官方最新为准
 - 预告实战环节：决策框架不是纸上谈兵，下一部分现场演示怎么用它

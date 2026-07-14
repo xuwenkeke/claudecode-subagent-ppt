@@ -35,8 +35,8 @@
 ```text
 主动引导并行指令示例：
 
-「用 subagent 分别调研 auth、payment、user 三个模块的依赖关系，
-  调研完把结论汇总回来，我只要结论不要过程。」
+「用 subagent 分别调研 auth 的鉴权链路、session 的 Redis 依赖、
+  middleware 的拦截逻辑，调研完把结论汇总回来，我只要结论不要过程。」
 
 -> 三个 subagent 并行各自跑，主 Agent 只接收三份结论
 ```
