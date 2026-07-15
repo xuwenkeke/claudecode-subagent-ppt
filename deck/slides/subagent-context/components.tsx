@@ -48,7 +48,7 @@ const Footer = () => {
         letterSpacing: '0.04em',
       }}
     >
-      <span>ClaudeCode Subagent</span>
+      <span>ClaudeCode SubAgent</span>
       <span>{String(current).padStart(2, '0')} <span style={{ opacity: 0.4 }}>/ {String(total).padStart(2, '0')}</span></span>
     </div>
   );
@@ -90,31 +90,6 @@ const CodeBlock = ({ code }: { code: string }) => (
     <code>{code}</code>
   </pre>
 );
-
-interface CardData {
-  title: string;
-  body: string;
-}
-
-interface SlideData {
-  layout: 'cover' | 'section' | 'emphasis' | 'question' | 'code' | 'links' | 'steps' | 'bullets' | 'cards' | 'cards-2x2' | 'cards-2' | 'cards-3' | 'comparison' | 'left-right' | 'principle' | 'closing';
-  eyebrow: string;
-  title: string;
-  body?: string;
-  bullets?: string[];
-  code?: string;
-  cards?: CardData[];
-  left?: { title: string; bullets: string[] };
-  right?: { title: string; bullets: string[] };
-  leftTitle?: string;
-  rightTitle?: string;
-  highlight?: string;
-  quote?: string;
-}
-
-interface SlideProps {
-  data: SlideData;
-}
 
 const Card = ({ title, body, delay = 0 }: CardData & { delay?: number }) => (
   <div className="rc-fadeup" style={{ background: palette.surface, border: `1px solid ${palette.border}`, borderRadius: 'var(--osd-radius)', padding: '32px', display: 'flex', flexDirection: 'column', gap: 16, animationDelay: `${delay}ms`, height: '100%', boxSizing: 'border-box' }}>
@@ -352,17 +327,24 @@ const BulletsLayout = ({ data }: SlideProps) => (
 export const Slide = ({ data }: SlideProps) => {
   const { layout } = data;
   if (layout === 'cover') {
+    const titleContent = data.titleLines || [data.title];
     return (
       <div style={fill}>
         <Style />
         <Glow {...getGlowParams(data.title, 'cover')} />
         <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 160px' }}>
-          <Eyebrow>{data.eyebrow}</Eyebrow>
-          <h1 className="rc-fadeup" style={{ fontSize: 'var(--osd-size-hero)', fontWeight: 800, margin: '32px 0 24px', lineHeight: 1.05, letterSpacing: '-0.03em', animationDelay: '120ms' }}>{data.title}</h1>
+          <div style={{ alignSelf: 'flex-start' }}>
+            <Eyebrow>{data.eyebrow}</Eyebrow>
+          </div>
+          <h1 className="rc-fadeup" style={{ fontSize: 'var(--osd-size-hero)', fontWeight: 800, margin: '32px 0 24px', lineHeight: 1.05, letterSpacing: '-0.03em', animationDelay: '120ms' }}>
+            {titleContent.map((line, i) => (
+              <div key={i}>{line}</div>
+            ))}
+          </h1>
           <p className="rc-fadeup" style={{ fontSize: 'var(--osd-size-body)', color: palette.muted, maxWidth: 900, lineHeight: 1.5, animationDelay: '220ms' }}>{data.body || ''}</p>
           <div className="rc-fadeup" style={{ marginTop: 40, display: 'flex', alignItems: 'center', gap: 16, fontFamily: fonts.mono, fontSize: 26, color: palette.muted, animationDelay: '320ms' }}>
             <span style={{ width: 40, height: 1, background: palette.border }} />
-            <span>上海万达 - 张雄</span>
+            <span>2026年7月</span>
           </div>
         </div>
         <Footer />

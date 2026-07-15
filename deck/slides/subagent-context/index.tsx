@@ -41,7 +41,7 @@ const Page25: Page = () => <Slide data={slidesData[24]} />;
 
 
 export const meta: SlideMeta = {
-  title: 'ClaudeCode Subagent 使用经验分享',
+  title: 'ClaudeCode SubAgent 使用经验分享',
   createdAt: '2026-07-15T00:00:00Z',
 };
 
