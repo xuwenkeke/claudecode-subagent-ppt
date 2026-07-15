@@ -1,6 +1,8 @@
+import type { ReactNode } from 'react';
+
 export interface CardData {
   title: string;
-  body: string;
+  body: ReactNode;
 }
 
 export interface SlideData {

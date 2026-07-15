@@ -1,4 +1,9 @@
 import type { SlideData } from './types';
+import type { ReactNode } from 'react';
+
+const Label = ({ children }: { children: ReactNode }) => (
+  <span style={{ color: 'var(--osd-accent)', fontWeight: 700 }}>{children}</span>
+);
 
 export const slidesData: SlideData[] = [
   {
@@ -31,10 +36,62 @@ export const slidesData: SlideData[] = [
     eyebrow: 'PART 1',
     title: '单会话的四大适用场景',
     cards: [
-      { title: '简单任务 (One-off Tasks)', body: '特征：仅需单次或少量工具调用即可完成，如编写基础函数。原因：任务信息量小，直接执行比创建 SubAgent 更高效、成本更低。' },
-      { title: '线性连贯任务 (Linear Tasks)', body: '特征：步骤环环相扣，每步输出为下一步输入，如从头编写复杂函数。原因：上下文的持续累积是优势，能有效保证任务的连贯性和逻辑一致性。' },
-      { title: '多轮迭代任务 (Iterative Tasks)', body: '特征：需人机频繁互动反馈，如反复调整图表样式。原因：模型需时刻感知对话上下文，精准理解用户每一步的最新意图。' },
-      { title: '探索性对话 (Exploratory)', body: '特征：无明确目标，旨在激发灵感，如头脑风暴 App 功能点子。原因：持续的对话流能更好地捕捉、发展那些稍纵即逝的想法。' },
+      {
+        title: '简单任务 (One-off Tasks)',
+        body: (
+          <>
+            <Label>特征：</Label>
+            <br />
+            仅需单次或少量工具调用即可完成，如编写基础函数。
+            <br />
+            <Label>原因：</Label>
+            <br />
+            任务信息量小，直接执行比创建 SubAgent 更高效、成本更低。
+          </>
+        ),
+      },
+      {
+        title: '线性连贯任务 (Linear Tasks)',
+        body: (
+          <>
+            <Label>特征：</Label>
+            <br />
+            步骤环环相扣，每步输出为下一步输入，如从头编写复杂函数。
+            <br />
+            <Label>原因：</Label>
+            <br />
+            上下文的持续累积是优势，能有效保证任务的连贯性和逻辑一致性。
+          </>
+        ),
+      },
+      {
+        title: '多轮迭代任务 (Iterative Tasks)',
+        body: (
+          <>
+            <Label>特征：</Label>
+            <br />
+            需人机频繁互动反馈，如反复调整图表样式。
+            <br />
+            <Label>原因：</Label>
+            <br />
+            模型需时刻感知对话上下文，精准理解用户每一步的最新意图。
+          </>
+        ),
+      },
+      {
+        title: '探索性对话 (Exploratory)',
+        body: (
+          <>
+            <Label>特征：</Label>
+            <br />
+            无明确目标，旨在激发灵感，如头脑风暴 App 功能点子。
+            <br />
+            <Label>原因：</Label>
+            <br />
+            持续的对话流能更好地捕捉、发展那些稍纵即逝的想法。
+          </>
+        ),
+      },
     ],
   },
   {
@@ -65,7 +122,7 @@ export const slidesData: SlideData[] = [
   {
     layout: 'section',
     eyebrow: 'PART 2',
-    title: '案例对照：SubAgent如何拯救你的上下文',
+    title: 'SubAgent 如何拯救你的上下文',
   },
   {
     layout: 'comparison',

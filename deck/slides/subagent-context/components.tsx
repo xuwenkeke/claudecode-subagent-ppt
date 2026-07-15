@@ -91,10 +91,10 @@ const CodeBlock = ({ code }: { code: string }) => (
   </pre>
 );
 
-const Card = ({ title, body, delay = 0 }: CardData & { delay?: number }) => (
-  <div className="rc-fadeup" style={{ background: palette.surface, border: `1px solid ${palette.border}`, borderRadius: 'var(--osd-radius)', padding: '32px', display: 'flex', flexDirection: 'column', gap: 16, animationDelay: `${delay}ms`, height: '100%', boxSizing: 'border-box' }}>
+const Card = ({ title, body, delay = 0, compact = false }: CardData & { delay?: number; compact?: boolean }) => (
+  <div className="rc-fadeup" style={{ background: palette.surface, border: `1px solid ${palette.border}`, borderRadius: 'var(--osd-radius)', padding: compact ? '20px' : '24px', display: 'flex', flexDirection: 'column', gap: compact ? 12 : 14, animationDelay: `${delay}ms`, boxSizing: 'border-box' }}>
     <h3 style={{ fontSize: 30, fontWeight: 700, margin: 0, lineHeight: 1.25 }}>{title}</h3>
-    <p style={{ fontSize: 'var(--osd-size-body)', color: palette.muted, lineHeight: 1.55, margin: 0, whiteSpace: 'pre-line' }}>{body}</p>
+    <div style={{ fontSize: 28, color: palette.muted, lineHeight: compact ? 1.35 : 1.45, margin: 0, whiteSpace: 'pre-line' }}>{body}</div>
   </div>
 );
 
@@ -354,17 +354,18 @@ export const Slide = ({ data }: SlideProps) => {
   if (layout === 'section') return <SectionLayout data={data} />;
   if (layout === 'cards' || layout === 'cards-2x2' || layout === 'cards-2' || layout === 'cards-3') {
     const cards = data.cards || [];
-    const columns = layout === 'cards-2x2' ? 2 : layout === 'cards-2' ? 2 : layout === 'cards-3' ? 3 : cards.length <= 2 ? cards.length : cards.length === 3 ? 3 : cards.length === 4 ? 2 : 3;
+    const is2x2 = layout === 'cards-2x2';
+    const columns = is2x2 ? 2 : layout === 'cards-2' ? 2 : layout === 'cards-3' ? 3 : cards.length <= 2 ? cards.length : cards.length === 3 ? 3 : cards.length === 4 ? 2 : 3;
     return (
       <div style={fill}>
         <Style />
         <Glow {...getGlowParams(data.title, layout)} />
-        <div style={{ padding: '140px 160px 0' }}>
+        <div style={{ padding: is2x2 ? '140px 160px 160px' : '140px 160px 0' }}>
           <Eyebrow>{data.eyebrow}</Eyebrow>
           <h2 className="rc-fadeup" style={{ fontSize: 72, fontWeight: 800, margin: '28px 0 48px', lineHeight: 1.1, letterSpacing: '-0.02em', maxWidth: 1500, animationDelay: '120ms' }}>{data.title}</h2>
           {layout === 'cards' && cards.length === 5 ? <CardsLayout cards={cards} /> : (
-            <div style={{ display: 'grid', gridTemplateColumns: `repeat(${columns}, 1fr)`, gap: 24 }}>
-              {cards.map((card, i) => <Card key={i} {...card} delay={200 + i * 80} />)}
+            <div style={{ display: 'grid', gridTemplateColumns: `repeat(${columns}, 1fr)`, gap: 24, alignItems: 'start' }}>
+              {cards.map((card, i) => <Card key={i} {...card} delay={200 + i * 80} compact={is2x2} />)}
             </div>
           )}
           {data.highlight && <div className="rc-fadeup" style={{ marginTop: 40, padding: '20px 32px', borderRadius: 'var(--osd-radius)', background: palette.accentSoft, border: `1px solid ${palette.border}`, fontSize: 'var(--osd-size-body)', textAlign: 'center', animationDelay: '400ms' }}>{data.highlight}</div>}
