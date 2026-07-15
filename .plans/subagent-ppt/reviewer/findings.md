@@ -26,3 +26,10 @@
 - Report: [findings.md](review-deck-from-pdf/findings.md)
 - Verdict: [OK]
 - Summary: reviewer 正式复核完成，25 页完整映射、光斑唯一、build/导航/控制台均正常，2 个 LOW 可维护性问题待后续优化
+
+## review-slide4-footer
+
+- Status: complete
+- Report: [findings.md](review-slide4-footer/findings.md)
+- Verdict: [OK]
+- Summary: Slide 4 卡片与 Footer 重叠修复验证通过，1920×1080 下四张卡片完整可读、无重叠，标签样式保持，build 通过，其他布局未受影响
