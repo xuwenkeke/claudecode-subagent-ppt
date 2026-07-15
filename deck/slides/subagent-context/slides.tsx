@@ -18,11 +18,11 @@ export const slidesData: SlideData[] = [
     eyebrow: 'OPENING',
     title: '目录',
     cards: [
-      { title: '01 单会话的用武之地与边界', body: '解析单一会话的适用场景与核心原则，明确其在处理复杂多步任务时的能力边界与局限性。' },
-      { title: '02 案例对照：SubAgent的核心价值', body: '通过实际案例直观对比，展示 SubAgent 在任务隔离、保护主线上下文连贯性方面的关键作用。' },
-      { title: '03 SubAgent的本质与实战指南', body: '深入拆解 SubAgent 的技术内核与运行逻辑，并总结四类最适合其发挥价值的典型任务场景。' },
-      { title: '04 SubAgent的高级用法与定制', body: '探索自动创建机制、内置功能类型，以及如何通过自定义配置打造适配业务需求的专属智能工作流。' },
-      { title: '05 成本意识与决策框架', body: '建立对智能会话成本的清晰认知，掌握上下文预算分配的科学方法，形成可落地的决策判断框架。' },
+      { title: '01 - 单会话的用武之地与边界', body: '单会话的适用场景与核心原则，在复杂多步任务时的能力边界与局限性。' },
+      { title: '02 - SubAgent的核心价值', body: '在任务隔离、保护上下文连贯性方面的关键作用。' },
+      { title: '03 - SubAgent的本质', body: '总结四类最适合其发挥价值的典型任务场景。' },
+      { title: '04 - SubAgent的高级用法与定制', body: '探索自动创建机制、内置功能类型，以及如何通过自定义配置打造适配业务需求的专属智能工作流。' },
+      { title: '05 - 成本意识与决策框架', body: '建立对智能会话成本的清晰认知，掌握上下文分配的科学方法，形成可落地的决策判断框架。' },
     ],
   },
   {
@@ -40,13 +40,12 @@ export const slidesData: SlideData[] = [
         title: '简单任务 (One-off Tasks)',
         body: (
           <>
-            <Label>特征：</Label>
             <br />
+            <Label>特征：</Label>
             仅需单次或少量工具调用即可完成，如编写基础函数。
             <br />
             <Label>原因：</Label>
-            <br />
-            任务信息量小，直接执行比创建 SubAgent 更高效、成本更低。
+            任务信息量小，直接执行比创建子代理更高效、成本更低。
           </>
         ),
       },
@@ -54,12 +53,11 @@ export const slidesData: SlideData[] = [
         title: '线性连贯任务 (Linear Tasks)',
         body: (
           <>
-            <Label>特征：</Label>
             <br />
+            <Label>特征：</Label>
             步骤环环相扣，每步输出为下一步输入，如从头编写复杂函数。
             <br />
             <Label>原因：</Label>
-            <br />
             上下文的持续累积是优势，能有效保证任务的连贯性和逻辑一致性。
           </>
         ),
@@ -68,13 +66,12 @@ export const slidesData: SlideData[] = [
         title: '多轮迭代任务 (Iterative Tasks)',
         body: (
           <>
-            <Label>特征：</Label>
             <br />
-            需人机频繁互动反馈，如反复调整图表样式。
+            <Label>特征：</Label>
+            需人机频繁互动反馈，如反复执行命令需要人工确认或调整需求。
             <br />
             <Label>原因：</Label>
-            <br />
-            模型需时刻感知对话上下文，精准理解用户每一步的最新意图。
+            模型需时刻对话上下文，精准理解用户每一步的最新意图。
           </>
         ),
       },
@@ -82,12 +79,11 @@ export const slidesData: SlideData[] = [
         title: '探索性对话 (Exploratory)',
         body: (
           <>
-            <Label>特征：</Label>
             <br />
+            <Label>特征：</Label>
             无明确目标，旨在激发灵感，如头脑风暴 App 功能点子。
             <br />
             <Label>原因：</Label>
-            <br />
             持续的对话流能更好地捕捉、发展那些稍纵即逝的想法。
           </>
         ),
@@ -115,9 +111,9 @@ export const slidesData: SlideData[] = [
     title: '单会话的痛点：当过程压垮结论',
     body: '以“重构模块”为例，大量的搜索结果、文件内容、分析报告等过程信息不断堆积，挤占了有限的上下文窗口。',
     cards: [
-      { title: '上下文预算的“公地悲剧”', body: '过程信息泛滥：搜索结果、代码片段、分析报告等一次性信息大量占据窗口，导致上下文迅速膨胀。核心任务被稀释：当需要生成真正的代码或方案时，留给核心思考的有效预算已所剩无几，模型“记忆”不足。' },
+      { title: '上下文快速被挤占', body: '搜索结果、代码片段、分析报告等一次性信息大量占据窗口，导致上下文迅速膨胀。核心任务被稀释：当需要生成真正的代码或方案时，留给核心思考的有效的上下文已所剩无几，模型“记忆”不足。' },
     ],
-    quote: '过程和结论被迫挤在同一空间，导致真正用于解决问题的算力被严重挤占。',
+    quote: '过程和结论被迫挤在同一空间，导致真正用于解决问题的上下文被严重挤占。',
   },
   {
     layout: 'section',
@@ -129,7 +125,7 @@ export const slidesData: SlideData[] = [
     eyebrow: 'PART 2',
     title: '路径对比：单会话 vs. SubAgent',
     left: {
-      title: '路径一：传统的单会话模式',
+      title: '路径一：单会话模式',
       bullets: [
         '过程：主 Agent 独立执行所有步骤，从搜索、读取文件到分析与规划，全程在单一上下文中完成。',
         '结果：全部文件内容、详细分析过程堆积在主上下文，导致信息过载，增加后续编码阶段的处理负担。',
@@ -148,70 +144,70 @@ export const slidesData: SlideData[] = [
   {
     layout: 'comparison',
     eyebrow: 'PART 2',
-    title: '核心差异与预算立意',
+    title: '核心差异',
     left: {
       title: '单会话模式',
       bullets: [
         '过程预算与结论预算全部消耗在主账本上。',
-        '无隔离机制，极易导致预算爆炸，系统不可控。',
+        '无隔离机制，极易导致上下文爆炸，系统不可控。',
       ],
     },
     right: {
       title: 'SubAgent 模式',
       bullets: [
-        '过程预算被隔离在独立的工作内存中。',
-        '主账本仅记录结论预算，将昂贵的探索过程隔离，保护主线资源。',
+        '过程被隔离在独立的上下文中。',
+        '主会话仅记录结论，将昂贵的探索过程隔离，保护主会话资源。',
       ],
     },
-    highlight: '把探索过程隔离在独立的上下文里，只把结论带回主线。核心原则：主代理持结论，不持过程。',
+    highlight: '把探索过程隔离在独立的上下文里，只把结论带回主线。核心原则：主会话持结论，不参与过程。',
   },
   {
     layout: 'section',
     eyebrow: 'PART 3',
-    title: 'SubAgent的本质与实战指南',
+    title: 'SubAgent（子代理）的本质',
     body: '深入解析协作智能体的技术内核，探索主 Agent 与 SubAgent 的分工协作模式，掌握在复杂场景下高效调度与协同的实战方法论，解锁智能体系统的更强效能。',
   },
   {
     layout: 'cards-3',
     eyebrow: 'PART 3',
-    title: 'SubAgent的本质：一个高效的“外包助理”',
+    title: '子代理的本质：一个高效的“外包助理”',
     cards: [
       { title: '技术本质', body: 'SubAgent 本质上是主 Agent 新开的独立 messages 数组，拥有全新、干净的上下文环境，确保任务处理的独立性。' },
       { title: '工作方式', body: `1. 派遣任务：主 Agent 将子任务作为 Prompt 发送给 SubAgent。
 2. 独立工作：在独立上下文环境中，自主调用工具完成任务。
 3. 返回结论：将处理后的最终结果返回给主 Agent。` },
-      { title: '生动类比', body: '就像请一位外包助理，让他独立完成资料搜集与整理，最后只返回一份简洁结论。这样你的主线思路始终清晰，不会被繁杂细节干扰。' },
+      { title: '生动类比', body: '就像请一位外包助理，让他独立完成资料搜集与整理，最后只返回一份简洁结论。这样你的主会话路始终清晰，不会被繁杂细节干扰。' },
     ],
   },
   {
     layout: 'cards-2x2',
     eyebrow: 'PART 3',
-    title: '四类最适合SubAgent的任务',
+    title: '四类最适合 SubAgent 的任务',
     body: '判断标准：我们只关心结论，不关心过程。',
     cards: [
-      { title: '探索性搜索', body: '示例：找出项目里所有跟用户鉴权相关的代码文件，并梳理它们之间的调用关系。' },
-      { title: '独立性强的子任务', body: '示例：给我刚才写的那个 calculate_shipping 函数写一套完整的单元测试。' },
-      { title: '需要“第二意见”的审查', body: '示例：我写完了这段代码，请帮我审查一下，重点关注代码质量、安全性和最佳实践。' },
-      { title: '并行处理多个任务', body: '示例：同时调研三个不同的第三方支付 API，比较它们的优缺点。' },
+      { title: '━ 探索性搜索', body: '示例：找出项目里所有跟用户鉴权相关的代码文件，并梳理它们之间的调用关系。' },
+      { title: '━ 独立性强的子任务', body: '示例：给我刚才写的那个 calculate_shipping 函数写一套完整的单元测试。' },
+      { title: '━ 需要“第二意见”的审查', body: '示例：我写完了这段代码，请帮我审查一下，重点关注代码质量、安全性和最佳实践。' },
+      { title: '━ 并行处理多个任务', body: '示例：同时调研三个不同的第三方支付 API，比较它们的优缺点。' },
     ],
     highlight: '共性：过程可隔离，结论可复用。',
   },
   {
     layout: 'cards-2',
     eyebrow: 'PART 3',
-    title: '两类不适合SubAgent的任务',
+    title: '两类不适合 SubAgent 的任务',
     cards: [
-      { title: '01 过于简单的任务', body: '创建 SubAgent 本身存在固定的初始化开销。如果一个任务仅需一次简单的工具调用即可完成（例如“修改变量名为 user_id”这类轻量操作），启用独立的 SubAgent 反而会增加不必要的延迟与资源成本，完全没有必要。' },
-      { title: '02 强依赖父级上下文的任务', body: 'SubAgent 启动时处于空白上下文状态，无法直接共享主会话的历史信息。若子任务需要大量复述前置对话、背景细节才能推进，其信息传递的成本将远高于“过程隔离”带来的收益，此时直接在主会话中处理会更高效。' },
+      { title: '01 - 过于简单的任务', body: '创建 SubAgent 本身存在固定的初始化开销。如果一个任务仅需一次简单的工具调用即可完成（例如“修改变量名为 user_id”这类轻量操作），启用独立的 SubAgent 反而会增加不必要的延迟与资源成本，完全没有必要。' },
+      { title: '02 - 强依赖父级上下文的任务', body: 'SubAgent 启动时处于空白上下文状态，无法直接共享主会话的历史信息。若子任务需要大量复述前置对话、背景细节才能推进，其信息传递的成本将远高于“过程隔离”带来的收益，此时直接在主会话中处理会更高效。' },
     ],
     highlight: '当“为让 SubAgent 理解任务而复述信息的成本”，明显超过“使用 SubAgent 进行过程隔离所带来的收益”时，应果断放弃使用 SubAgent，选择更直接的处理方式。',
   },
   {
     layout: 'emphasis',
     eyebrow: 'PART 3',
-    title: 'SubAgent并非越多越好：与主Agent的协同',
+    title: 'SubAgent 并非越多越好',
     bullets: [
-      'ClaudeCode 版本演化印证：Opus 4.6 vs 4.7——从默认多开 SubAgent 直接执行，转向少开 SubAgent，更依赖主 Agent 进行深入推理。',
+      'ClaudeCode 版本演化印证：从默认多开 SubAgent 直接执行，转向少开 SubAgent，更依赖主 Agent 进行深入推理。',
       'SubAgent 负责收窄边界：承担探索性、信息收集性工作，将模糊问题转化为清晰、具体的问题。',
       '关键洞察：SubAgent 是主 Agent 的得力助手，而非替代者。合理的分工协作，才能最大化模型的效能与推理质量。',
     ],
@@ -219,7 +215,7 @@ export const slidesData: SlideData[] = [
   {
     layout: 'section',
     eyebrow: 'PART 4',
-    title: 'SubAgent的高级用法',
+    title: 'SubAgent 的高级用法',
     body: '探索自动创建机制、内置功能类型，以及如何通过自定义配置打造适配业务需求的专属智能工作流。',
     cards: [
       { title: '自动创建机制', body: '深入解析 SubAgent 的自动生成与管理逻辑，实现任务的智能分发与并行处理，提升系统响应效率。' },
@@ -229,7 +225,7 @@ export const slidesData: SlideData[] = [
   {
     layout: 'steps',
     eyebrow: 'PART 4',
-    title: '大多数情况下，让ClaudeCode自动处理',
+    title: '大多数情况下，让 ClaudeCode 自动处理',
     body: '在日常开发中，你几乎不需要手动创建 SubAgent。ClaudeCode 的主 Agent 具备高度智能，能够自主判断任务复杂度并决定是否需要“分身”。当界面弹出“子任务面板”时，即代表主 Agent 已自动创建并调度 SubAgent 并行处理子任务，整个过程无需干预，你只需关注最终结果。',
     bullets: [
       '自主决策：主 Agent 分析任务需求，独立判断是否需要拆分，决定是否生成 SubAgent。',
@@ -241,11 +237,11 @@ export const slidesData: SlideData[] = [
   {
     layout: 'cards-3',
     eyebrow: 'PART 4',
-    title: 'ClaudeCode内置的SubAgent类型',
+    title: 'ClaudeCode 内置的 SubAgent 类型',
     body: '主 Agent 会根据任务的性质与复杂度，自动调度并选择最合适的内置 SubAgent 类型，实现从信息检索到执行落地的全流程智能化处理。',
     cards: [
       { title: 'Explore Agent', body: `用途：快速只读搜索，用于快速熟悉代码库结构、定位目标文件或检索特定代码片段。
-特点：搭载轻量级 Haiku 模型，响应速度最快，计算成本最低，适合高频轻量查询场景。` },
+特点：响应速度最快，计算成本最低，适合高频轻量查询场景。` },
       { title: 'Plan Agent', body: `用途：在规划阶段进行深度调研，收集上下文信息、梳理逻辑脉络，辅助制定执行方案。
 特点：保持只读模式，专注于信息整合与分析，不执行实际修改，确保方案规划的客观性。` },
       { title: '通用型 Agent', body: `用途：处理复杂、多步骤的核心编码子任务，覆盖代码理解、修改、重构与生成等操作。
@@ -288,7 +284,7 @@ prompt: |
   {
     layout: 'section',
     eyebrow: 'PART 5',
-    title: '成本意识与决策框架',
+    title: '成本意识与决策',
     body: '在享受 SubAgent 带来的便利时，我们必须具备成本意识，并建立一套清晰的决策框架，来指导我们如何最优地分配上下文预算，确保在提升效率的同时，实现资源利用的最大化。',
   },
   {
@@ -308,8 +304,8 @@ prompt: |
     body: '我们可以通过明确的指令，主动引导主 Agent 进行并行处理，从而最大化效率。主 Agent 会理解意图，创建独立的 SubAgent 并行工作，最终输出清晰的结论。',
     code: `请用三个独立的 SubAgent，分别调研以下三个模块：
 1. auth 模块的鉴权链路；
-2. session 模块的 Redis 依赖；
-3. middleware 模块的请求拦截逻辑。
+2. batch 模块的依赖；
+3. groovvy 模块的逻辑。
 调研完成后，只把每个模块的结论汇总回来给我，我不需要过程细节。`,
   },
   {
