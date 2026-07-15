@@ -6,7 +6,7 @@ export const slidesData: SlideData[] = [
     eyebrow: 'OPENING',
     title: 'ClaudeCode SubAgent 使用经验分享',
     titleLines: ['ClaudeCode SubAgent', '使用经验分享'],
-    body: '讲师信息',
+    body: '上海万达 - 张雄',
   },
   {
     layout: 'cards',
