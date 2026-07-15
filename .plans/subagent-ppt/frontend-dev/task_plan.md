@@ -14,7 +14,8 @@
 - [x] T3: 背景光斑随机不重复
 - [x] T3: 首页增加讲师信息
 - [x] T3: 删除指定页并重新编号
-- [ ] T3: 等待 reviewer 审查
+- [x] T3: 等待 reviewer 审查
+- [x] T4: 基于 PDF 重新制作 25 页 deck（task-remake-from-pdf）
 
 ## Notes
 

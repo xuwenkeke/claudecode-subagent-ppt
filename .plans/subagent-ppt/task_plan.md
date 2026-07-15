@@ -1,6 +1,6 @@
 # subagent-ppt - Main Plan
 
-> Status: COMPLETE
+> Status: IN_PROGRESS
 > Created: 2026-07-14
 > Updated: 2026-07-15
 > Team: subagent-ppt (researcher, frontend-dev, reviewer)
@@ -52,7 +52,7 @@ Task dispatch is managed via native TaskCreate/TaskList (dependencies auto-unblo
 
 ## 5. Current Phase
 
-已完成：deck 修订通过 reviewer 审查，content-mapping.md 已同步，Slide 组件已补充类型定义。
+Phase 4（交付）：基于 PDF 的 25 页 deck 已制作完成，team-lead 兜底审查 verdict 为 [OK]，待最终提交。
 
 ## 6. Review Result
 
@@ -79,3 +79,6 @@ Task dispatch is managed via native TaskCreate/TaskList (dependencies auto-unblo
 | T3 | 审查 deck 输出 | reviewer | complete | .plans/subagent-ppt/reviewer/review-deck/task_plan.md |
 | T4 | deck 修订（光斑、讲师、删页） | frontend-dev | complete | .plans/subagent-ppt/frontend-dev/task-deck-revisions/task_plan.md |
 | T5 | 审查 deck 修订输出 | reviewer | complete | .plans/subagent-ppt/reviewer/review-deck-revisions/task_plan.md |
+| T6 | 提取 PDF 内容结构 | researcher | complete | .plans/subagent-ppt/researcher/extract-pdf-content/task_plan.md |
+| T7 | 基于 PDF 重新制作 deck | frontend-dev | complete | .plans/subagent-ppt/frontend-dev/task-remake-from-pdf/task_plan.md |
+| T8 | 审查新 deck | reviewer | complete | .plans/subagent-ppt/reviewer/review-deck-from-pdf/task_plan.md |

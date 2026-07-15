@@ -16,3 +16,10 @@
 - Plan: [task_plan.md](task-deck-revisions/task_plan.md)
 - Report: [findings.md](task-deck-revisions/findings.md)
 - Summary: 背景光斑随机化、首页增加讲师信息、删除指定 slide
+
+## task-remake-from-pdf
+
+- Status: complete
+- Plan: [task_plan.md](task-remake-from-pdf/task_plan.md)
+- Report: [findings.md](task-remake-from-pdf/findings.md)
+- Summary: 基于 PDF 25 页内容重新制作 deck，build 通过、无 console error、本地预览正常
