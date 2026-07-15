@@ -1,8 +1,8 @@
 # review-deck-from-pdf — 审查基于 PDF 重新制作的 deck
 
 > Owner: reviewer
-> Status: pending
-> Created: 2026-07-15
+> Status: complete
+> Completed: 2026-07-15
 
 ---
 
@@ -21,9 +21,9 @@
 
 ## Acceptance Criteria
 
-- [ ] 25 页内容完整映射
-- [ ] 视觉风格一致
-- [ ] 讲师信息正确
-- [ ] build 通过
-- [ ] 输出 findings.md 并给出 verdict
-- [ ] 完成后 SendMessage(to: "team-lead") 报告
+- [x] 25 页内容完整映射
+- [x] 视觉风格一致
+- [x] 讲师信息正确
+- [x] build 通过
+- [x] 输出 findings.md 并给出 verdict
+- [x] 完成后 SendMessage(to: "team-lead") 报告

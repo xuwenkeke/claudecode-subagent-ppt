@@ -56,4 +56,7 @@
 - reviewer report: `.plans/subagent-ppt/reviewer/review-deck-from-pdf/findings.md`
 - Verdict: **[OK]**
 - 25 页完整映射已验证，build/预览/导航均正常。
-- 备注：reviewer agent 因配额受限，本次由 team-lead 执行兜底审查。
+- 复核更新：token 配额恢复后，reviewer agent 已完成正式复核，结论仍为 **[OK]**。
+- 复核中发现的 LOW 级问题：
+  1. `deck/slides/subagent-context/index.tsx` 约 813 行，建议后续拆分为小模块。
+  2. 目录页 5 卡片底部两卡片使用 `padding: '0 170px'` 硬编码居中，建议改用 Grid 偏移方案。

@@ -1,6 +1,6 @@
 # subagent-ppt - Main Plan
 
-> Status: IN_PROGRESS
+> Status: COMPLETE
 > Created: 2026-07-14
 > Updated: 2026-07-15
 > Team: subagent-ppt (researcher, frontend-dev, reviewer)
@@ -22,7 +22,7 @@
 |----------|----------|---------|
 | Architecture | docs/architecture.md | open-slide 页面结构、主题配置、slide 组织方式 |
 | Design | docs/design.md | Raycast 风格定义：调色板、字体、布局、动画、组件规范 |
-| Content Mapping | docs/content-mapping.md | 21 页 Markdown 到 deck 页面的映射清单 |
+| Content Mapping | docs/content-mapping.md | 25 页 PDF 到 deck 页面的映射清单 |
 
 ---
 
@@ -52,7 +52,7 @@ Task dispatch is managed via native TaskCreate/TaskList (dependencies auto-unblo
 
 ## 5. Current Phase
 
-Phase 4（交付）：基于 PDF 的 25 页 deck 已制作完成，team-lead 兜底审查 verdict 为 [OK]，待最终提交。
+已完成：reviewer 正式复核 verdict 为 [OK]。存在 2 个 LOW 级可维护性建议，后续按需处理。
 
 ## 6. Review Result
 
