@@ -16,9 +16,21 @@
 
 - `deck/slides/subagent-context/index.tsx`
   - 移除旧 21 页 `Page1..Page21` 及对应 `SlideData`。
-  - 新增 `SlideData` 扩展字段：`body`、`cards`、`left`/`right`、`leftTitle`/`rightTitle`、`highlight`、`quote`。
-  - 新增/复用布局组件：`cover`、`section`、`cards`/`cards-2x2`/`cards-2`/`cards-3`、`comparison`、`left-right`、`principle`、`code`、`links`、`steps`、`closing`、`emphasis`、`question`、`bullets`。
-  - 25 页通过 `slidesData` 数组 + `Page1..Page25` 显式常量导出，最终 `export default [Page1, ..., Page25]`。
+  - 仅保留 `design` 导出、`Page1..Page25` 定义、`meta` 导出、`export default`。
+- 新增同目录模块（由 index.tsx 导入）：
+  - `theme.tsx`：palette、fonts、fill、keyframes、`Style`。
+  - `utils.tsx`：`getGlowParams`、`Glow`。
+  - `types.ts`：`CardData`、`SlideData`、`SlideProps`。
+  - `components.tsx`：`Eyebrow`、`Footer`、`Bullet`、`CodeBlock`、`Card`、各布局组件及 `Slide`。
+  - `slides.ts`：25 页 `slidesData` 数组。
+- `SlideData` 扩展字段：`body`、`cards`、`left`/`right`、`leftTitle`/`rightTitle`、`highlight`、`quote`。
+- 新增/复用布局：`cover`、`section`、`cards`/`cards-2x2`/`cards-2`/`cards-3`、`comparison`、`left-right`、`principle`、`code`、`links`、`steps`、`closing`、`emphasis`、`question`、`bullets`。
+- 25 页通过 `slidesData` 数组 + `Page1..Page25` 显式常量导出，最终 `export default [Page1, ..., Page25]`。
+
+### reviewer 反馈修复
+
+1. **目录页硬编码居中**：`CardsLayout` 中 5 卡片底部两卡片的 `padding: '0 170px'` 已改为 6 列 Grid + `gridColumn` 偏移，底部两张卡片自动居中，无魔法数。
+2. **文件过长**：`index.tsx` 由约 816 行拆分为 6 个模块，`index.tsx` 降至 52 行，所有子模块均低于 500 行。
 
 ### 视觉风格保留
 

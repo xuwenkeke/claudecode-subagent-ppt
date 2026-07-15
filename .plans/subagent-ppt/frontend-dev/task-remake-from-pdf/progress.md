@@ -17,8 +17,11 @@
 - [x] `npm run build` 通过。
 - [x] Playwright 本地预览验证：无 console error，Slide 1/2/18/22/25 渲染与导航正常。
 - [x] 撰写 `task-remake-from-pdf/findings.md` 与 `progress.md`。
+- [x] 按 reviewer 反馈修复 LOW 问题：
+  - [x] 目录页 5 卡片改用 Grid `gridColumn` 偏移居中，移除 `padding: '0 170px'` 魔法数。
+  - [x] 拆分 `index.tsx` 为 `theme.tsx`、`utils.tsx`、`types.ts`、`components.tsx`、`slides.ts`、`index.tsx`，`index.tsx` 降至 52 行。
+- [x] 重新 `npm run build` 通过；重新本地预览 Slide 2，目录布局正常。
 
 ### 下一步
 
-- 请求 reviewer 审查。
-- 向 team-lead 汇报完成。
+- 向 team-lead 汇报 reviewer 反馈已修复。
