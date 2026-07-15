@@ -1,6 +1,6 @@
 # subagent-ppt - Content Mapping
 
-> 25 slides → source files in `slides/`.
+> 21 slides → source files in `slides/`.
 
 | Slide | Title | Source File | Section |
 |-------|-------|-------------|---------|
@@ -18,14 +18,10 @@
 | 12 | 不是越多越好 | slides/04-subagent-deep-dive.md | 三 |
 | 13 | 大多数自动 | slides/05-tools-and-custom.md | 四 |
 | 14 | ClaudeCode 内置类型 | slides/05-tools-and-custom.md | 四 |
-| 15 | Codex 对照 | slides/05-tools-and-custom.md | 四 |
-| 16 | 自定义 subagent | slides/05-tools-and-custom.md | 四 |
-| 17 | 何时自定义 | slides/05-tools-and-custom.md | 四 |
-| 18 | 成本意识 | slides/06-cost-decision.md | 五 |
-| 19 | 主动引导并行 | slides/06-cost-decision.md | 五 |
-| 20 | 决策框架 | slides/06-cost-decision.md | 五 |
-| 21 | 立意闭环回顾 | slides/07-closing.md | 收尾 |
-| 22 | Q&A + 资源 | slides/07-closing.md | 收尾 |
-| 23 | 实战案例介绍 | slides/08-live-demo.md | 实战 |
-| 24 | 演示过程 | slides/08-live-demo.md | 实战 |
-| 25 | 演示复盘 | slides/08-live-demo.md | 实战 |
+| 15 | 自定义 subagent | slides/05-tools-and-custom.md | 四 |
+| 16 | 何时自定义 | slides/05-tools-and-custom.md | 四 |
+| 17 | 成本意识 | slides/06-cost-decision.md | 五 |
+| 18 | 主动引导并行 | slides/06-cost-decision.md | 五 |
+| 19 | 决策框架 | slides/06-cost-decision.md | 五 |
+| 20 | 立意闭环回顾 | slides/07-closing.md | 收尾 |
+| 21 | Q&A + 资源 | slides/07-closing.md | 收尾 |
