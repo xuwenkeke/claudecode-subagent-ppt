@@ -2,6 +2,11 @@ import { useSlidePageNumber } from '@open-slide/core';
 import { palette, fonts, fill, Style } from './theme';
 import { getGlowParams, Glow } from './utils';
 import type { SlideData, SlideProps, CardData } from './types';
+import type { ReactNode } from 'react';
+
+export const Highlight = ({ children }: { children: ReactNode }) => (
+  <span style={{ color: palette.accent, fontWeight: 700 }}>{children}</span>
+);
 
 const Eyebrow = ({ children }: { children: React.ReactNode }) => (
   <div
@@ -123,7 +128,7 @@ const CardsLayout = ({ cards }: { cards: CardData[] }) => {
   );
 };
 
-const Col = ({ title, bullets }: { title: string; bullets: string[] }) => (
+const Col = ({ title, bullets }: { title: ReactNode; bullets: string[] }) => (
   <div className="rc-fadeup" style={{ background: palette.surface, border: `1px solid ${palette.border}`, borderRadius: 'var(--osd-radius)', padding: '36px', display: 'flex', flexDirection: 'column', gap: 20 }}>
     <h3 style={{ fontSize: 34, fontWeight: 700, margin: 0, lineHeight: 1.2, color: 'var(--osd-accent)' }}>{title}</h3>
     <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>

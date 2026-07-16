@@ -1,4 +1,16 @@
-export const getGlowParams = (title: string, layout: string) => {
+import type { ReactNode } from 'react';
+
+const nodeToString = (node: ReactNode): string => {
+  if (node === null || node === undefined) return '';
+  if (typeof node === 'string' || typeof node === 'number' || typeof node === 'boolean') return String(node);
+  try {
+    return JSON.stringify(node);
+  } catch {
+    return '';
+  }
+};
+
+export const getGlowParams = (title: ReactNode, layout: string) => {
   const hash = (s: string) => {
     let h = 0;
     for (let i = 0; i < s.length; i++) {
@@ -7,7 +19,7 @@ export const getGlowParams = (title: string, layout: string) => {
     }
     return Math.abs(h);
   };
-  const h = hash(`${layout}:${title}`);
+  const h = hash(`${layout}:${nodeToString(title)}`);
   const x = 10 + (h % 80);
   const y = 10 + ((h >> 8) % 80);
   const size = 850 + ((h >> 16) % 1150);

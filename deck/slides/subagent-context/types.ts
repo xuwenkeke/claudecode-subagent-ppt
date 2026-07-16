@@ -1,23 +1,23 @@
 import type { ReactNode } from 'react';
 
 export interface CardData {
-  title: string;
+  title: ReactNode;
   body: ReactNode;
 }
 
 export interface SlideData {
   layout: 'cover' | 'section' | 'emphasis' | 'question' | 'code' | 'links' | 'steps' | 'bullets' | 'cards' | 'cards-2x2' | 'cards-2' | 'cards-3' | 'comparison' | 'left-right' | 'principle' | 'closing';
   eyebrow: string;
-  title: string;
+  title: ReactNode;
   titleLines?: string[];
   body?: string;
   bullets?: string[];
   code?: string;
   cards?: CardData[];
-  left?: { title: string; bullets: string[] };
-  right?: { title: string; bullets: string[] };
-  leftTitle?: string;
-  rightTitle?: string;
+  left?: { title: ReactNode; bullets: string[] };
+  right?: { title: ReactNode; bullets: string[] };
+  leftTitle?: ReactNode;
+  rightTitle?: ReactNode;
   highlight?: string;
   quote?: string;
 }

@@ -1,5 +1,6 @@
 import type { SlideData } from './types';
 import type { ReactNode } from 'react';
+import { Highlight } from './components';
 
 const Label = ({ children }: { children: ReactNode }) => (
   <span style={{ color: 'var(--osd-accent)', fontWeight: 700 }}>{children}</span>
@@ -18,11 +19,11 @@ export const slidesData: SlideData[] = [
     eyebrow: 'OPENING',
     title: '目录',
     cards: [
-      { title: '01 - 单会话的用武之地与边界', body: '单会话的适用场景与核心原则，在复杂多步任务时的能力边界与局限性。' },
-      { title: '02 - SubAgent的核心价值', body: '在任务隔离、保护上下文连贯性方面的关键作用。' },
-      { title: '03 - SubAgent的本质', body: '总结四类最适合其发挥价值的典型任务场景。' },
-      { title: '04 - SubAgent的高级用法与定制', body: '探索自动创建机制、内置功能类型，以及如何通过自定义配置打造适配业务需求的专属智能工作流。' },
-      { title: '05 - 成本意识与决策框架', body: '建立对智能会话成本的清晰认知，掌握上下文分配的科学方法，形成可落地的决策判断框架。' },
+      { title: <>01 - <Highlight>单会话</Highlight>的用武之地与边界</>, body: <>单会话的适用场景与核心原则，在复杂多步任务时的<Highlight>能力边界</Highlight>与局限性。</> },
+      { title: <>02 - SubAgent 的核心价值</>, body: <><Highlight>任务隔离</Highlight>、保护<Highlight>上下文连贯性</Highlight>方面的关键作用。</> },
+      { title: <>03 - SubAgent 的<Highlight>本质</Highlight></>, body: <>总结四类最适合其发挥价值的典型任务场景。</> },
+      { title: <>04 - SubAgent 的高级用法与定制</>, body: <>探索<Highlight>自动创建</Highlight>机制、内置功能类型，以及如何通过<Highlight>自定义配置</Highlight>打造适配业务需求的专属智能工作流。</> },
+      { title: <>05 - <Highlight>成本</Highlight>意识与<Highlight>决策</Highlight></>, body: <>建立对智能会话成本的清晰认知，掌握<Highlight>上下文分配</Highlight>的科学方法，形成可落地的决策判断框架。</> },
     ],
   },
   {
@@ -93,7 +94,7 @@ export const slidesData: SlideData[] = [
   {
     layout: 'principle',
     eyebrow: 'PART 1',
-    title: '单会话的核心原则：一个会话一个主题',
+    title: <>单会话的核心原则：<Highlight>一个会话一个主题</Highlight></>,
     body: '要最大化单会话的效率，必须遵守一个基本原则：一个会话只专注于一个主题，以此保持上下文的纯净，避免无关信息干扰模型判断。',
     leftTitle: '为何需要“单主题”？',
     rightTitle: '关键实践：主题切换即新建',
@@ -108,10 +109,10 @@ export const slidesData: SlideData[] = [
   {
     layout: 'left-right',
     eyebrow: 'PART 1',
-    title: '单会话的痛点：当过程压垮结论',
+    title: <>单会话的<Highlight>挤占</Highlight>：当过程压垮结论</>,
     body: '以“重构模块”为例，大量的搜索结果、文件内容、分析报告等过程信息不断堆积，挤占了有限的上下文窗口。',
     cards: [
-      { title: '上下文快速被挤占', body: '搜索结果、代码片段、分析报告等一次性信息大量占据窗口，导致上下文迅速膨胀。核心任务被稀释：当需要生成真正的代码或方案时，留给核心思考的有效的上下文已所剩无几，模型“记忆”不足。' },
+      { title: <>上下文快速被<Highlight>挤占</Highlight></>, body: '搜索结果、代码片段、分析报告等一次性信息大量占据窗口，导致上下文迅速膨胀。核心任务被稀释：当需要生成真正的代码或方案时，留给核心思考的有效的上下文已所剩无几，模型“记忆”不足。' },
     ],
     quote: '过程和结论被迫挤在同一空间，导致真正用于解决问题的上下文被严重挤占。',
   },
@@ -170,32 +171,36 @@ export const slidesData: SlideData[] = [
   {
     layout: 'cards-3',
     eyebrow: 'PART 3',
-    title: '子代理的本质：一个高效的“外包助理”',
+    title: <>子代理的<Highlight>本质</Highlight>：一个高效的“外包助理”</>,
     cards: [
-      { title: '技术本质', body: 'SubAgent 本质上是主 Agent 新开的独立 messages 数组，拥有全新、干净的上下文环境，确保任务处理的独立性。' },
-      { title: '工作方式', body: `1. 派遣任务：主 Agent 将子任务作为 Prompt 发送给 SubAgent。
-2. 独立工作：在独立上下文环境中，自主调用工具完成任务。
-3. 返回结论：将处理后的最终结果返回给主 Agent。` },
-      { title: '生动类比', body: '就像请一位外包助理，让他独立完成资料搜集与整理，最后只返回一份简洁结论。这样你的主会话路始终清晰，不会被繁杂细节干扰。' },
+      { title: '01 - 技术本质', body: 'SubAgent 本质上是主 Agent 新开的独立 messages 数组，拥有全新、干净的上下文环境，确保任务处理的独立性。' },
+      { title: '02 - 工作方式', body: (
+        <>
+        - 派遣任务：主 Agent 将子任务作为 Prompt 发送给 SubAgent。<br />
+        - 独立工作：在独立上下文环境中，自主调用工具完成任务。<br />
+        - 返回结论：将处理后的最终结果返回给主 Agent。
+        </>
+      ) },
+      { title: '03 - 生动类比', body: '就像请一位外包助理，让他独立完成资料搜集与整理，最后只返回一份简洁结论。这样你的主会话路始终清晰，不会被繁杂细节干扰。' },
     ],
   },
   {
     layout: 'cards-2x2',
     eyebrow: 'PART 3',
-    title: '四类最适合 SubAgent 的任务',
+    title: <>四类<Highlight>最适合</Highlight> SubAgent 的任务</>,
     body: '判断标准：我们只关心结论，不关心过程。',
     cards: [
-      { title: '━ 探索性搜索', body: '示例：找出项目里所有跟用户鉴权相关的代码文件，并梳理它们之间的调用关系。' },
-      { title: '━ 独立性强的子任务', body: '示例：给我刚才写的那个 calculate_shipping 函数写一套完整的单元测试。' },
-      { title: '━ 需要“第二意见”的审查', body: '示例：我写完了这段代码，请帮我审查一下，重点关注代码质量、安全性和最佳实践。' },
-      { title: '━ 并行处理多个任务', body: '示例：同时调研三个不同的第三方支付 API，比较它们的优缺点。' },
+      { title: 'A. 探索性搜索', body: '示例：找出项目里所有跟用户鉴权相关的代码文件，并梳理它们之间的调用关系。' },
+      { title: 'B. 独立性强的子任务', body: '示例：给我刚才写的那个 calculate_shipping 函数写一套完整的单元测试。' },
+      { title: 'C. 需要“第二意见”的审查', body: '示例：我写完了这段代码，请帮我审查一下，重点关注代码质量、安全性和最佳实践。' },
+      { title: 'D. 并行处理多个任务', body: '示例：同时调研三个不同的第三方支付 API，比较它们的优缺点。' },
     ],
     highlight: '共性：过程可隔离，结论可复用。',
   },
   {
     layout: 'cards-2',
     eyebrow: 'PART 3',
-    title: '两类不适合 SubAgent 的任务',
+    title: <>两类<Highlight>不适合</Highlight> SubAgent 的任务</>,
     cards: [
       { title: '01 - 过于简单的任务', body: '创建 SubAgent 本身存在固定的初始化开销。如果一个任务仅需一次简单的工具调用即可完成（例如“修改变量名为 user_id”这类轻量操作），启用独立的 SubAgent 反而会增加不必要的延迟与资源成本，完全没有必要。' },
       { title: '02 - 强依赖父级上下文的任务', body: 'SubAgent 启动时处于空白上下文状态，无法直接共享主会话的历史信息。若子任务需要大量复述前置对话、背景细节才能推进，其信息传递的成本将远高于“过程隔离”带来的收益，此时直接在主会话中处理会更高效。' },
