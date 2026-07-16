@@ -1,6 +1,7 @@
 import type { SlideData } from './types';
 import type { ReactNode } from 'react';
 import { Highlight } from './components';
+import agentTeamsComparison from './assets/agent-teams-comparison.png';
 
 const Label = ({ children }: { children: ReactNode }) => (
   <span style={{ color: 'var(--osd-accent)', fontWeight: 700 }}>{children}</span>
@@ -24,6 +25,7 @@ export const slidesData: SlideData[] = [
       { title: <>03 - SubAgent 的<Highlight>本质</Highlight></>, body: <>总结四类最适合其发挥价值的典型任务场景。</> },
       { title: <>04 - SubAgent 的高级用法与定制</>, body: <>探索<Highlight>自动创建</Highlight>机制、内置功能类型，以及如何通过<Highlight>自定义配置</Highlight>打造适配业务需求的专属智能工作流。</> },
       { title: <>05 - <Highlight>成本</Highlight>意识与<Highlight>决策</Highlight></>, body: <>建立对智能会话成本的清晰认知，掌握<Highlight>上下文分配</Highlight>的科学方法，形成可落地的决策判断框架。</> },
+      { title: <>06 - <Highlight>Agent Teams</Highlight></>, body: <>从 <Highlight>SubAgent</Highlight> 到多智能体协作，理解 <Highlight>Agent Teams</Highlight> 与 <Highlight>Subagents</Highlight> 的差异与适用场景。</> },
     ],
   },
   {
@@ -332,6 +334,43 @@ prompt: |
       ],
     },
     highlight: '核心判断标准：只关心结论，不关心过程？ → SubAgent。过程本身需要留在主线参与迭代？ → 主会话。',
+  },
+  {
+    layout: 'section',
+    eyebrow: 'PART 6',
+    title: <>Agent Teams：从 <Highlight>SubAgent</Highlight> 到团队协作</>,
+    body: 'Agent teams 让你协调多个 Claude Code 实例一起工作。一个会话充当团队负责人，协调工作、分配任务和综合结果。队友独立工作，每个都在自己的 context window 中，并直接相互通信。',
+  },
+  {
+    layout: 'emphasis',
+    eyebrow: 'PART 6',
+    title: 'Agent Teams 的核心特征',
+    bullets: [
+      '队友独立工作，每个都在自己的 context window 中。',
+      '队友可以直接相互通信，而不是只能向主代理汇报。',
+      '与 subagents 不同，subagents 在单个会话中运行，只能向主代理报告。',
+    ],
+  },
+  {
+    layout: 'table',
+    eyebrow: 'PART 6',
+    title: 'Subagents vs Agent Teams',
+    table: {
+      headers: ['维度', 'Subagents', 'Agent teams'],
+      rows: [
+        ['Context', '自己的 context window；结果返回给调用者', '自己的 context window；完全独立'],
+        ['通信', '仅向主代理报告结果', '队友直接相互发送消息'],
+        ['协调', '主代理管理所有工作', '具有自我协调的共享任务列表'],
+        ['最适合', '只有结果重要的专注任务', '需要讨论和协作的复杂工作'],
+        ['令牌成本', '较低：结果汇总回主 context', '较高：每个队友是一个独立的 Claude 实例'],
+      ],
+    },
+  },
+  {
+    layout: 'image',
+    eyebrow: 'PART 6',
+    title: 'Subagents vs Agent Teams 架构对比',
+    image: { src: agentTeamsComparison, alt: 'Subagents vs Agent Teams 架构对比' },
   },
   {
     layout: 'closing',

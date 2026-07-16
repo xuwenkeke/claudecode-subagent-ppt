@@ -33,3 +33,11 @@
 - Report: [findings.md](review-slide4-footer/findings.md)
 - Verdict: [OK]
 - Summary: Slide 4 卡片与 Footer 重叠修复验证通过，1920×1080 下四张卡片完整可读、无重叠，标签样式保持，build 通过，其他布局未受影响
+
+## review-agent-teams-chapter
+
+- Status: complete
+- Plan: [task_plan.md](review-agent-teams-chapter/task_plan.md)
+- Report: [findings.md](review-agent-teams-chapter/findings.md)
+- Verdict: [WARN]
+- Summary: 内容 1:1 完整映射、构建通过、无 CRITICAL/HIGH；2 个 MEDIUM 文档滞后（architecture.md 仍写 25-page）

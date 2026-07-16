@@ -37,8 +37,10 @@ const Page22: Page = () => <Slide data={slidesData[21]} />;
 const Page23: Page = () => <Slide data={slidesData[22]} />;
 const Page24: Page = () => <Slide data={slidesData[23]} />;
 const Page25: Page = () => <Slide data={slidesData[24]} />;
-
-
+const Page26: Page = () => <Slide data={slidesData[25]} />;
+const Page27: Page = () => <Slide data={slidesData[26]} />;
+const Page28: Page = () => <Slide data={slidesData[27]} />;
+const Page29: Page = () => <Slide data={slidesData[28]} />;
 
 export const meta: SlideMeta = {
   title: 'ClaudeCode SubAgent 使用经验分享',
@@ -48,5 +50,5 @@ export const meta: SlideMeta = {
 export default [
   Page1, Page2, Page3, Page4, Page5, Page6, Page7, Page8, Page9, Page10,
   Page11, Page12, Page13, Page14, Page15, Page16, Page17, Page18, Page19, Page20,
-  Page21, Page22, Page23, Page24, Page25
+  Page21, Page22, Page23, Page24, Page25, Page26, Page27, Page28, Page29
 ] satisfies Page[];

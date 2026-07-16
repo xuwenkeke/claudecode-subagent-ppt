@@ -6,7 +6,7 @@ export interface CardData {
 }
 
 export interface SlideData {
-  layout: 'cover' | 'section' | 'emphasis' | 'question' | 'code' | 'links' | 'steps' | 'bullets' | 'cards' | 'cards-2x2' | 'cards-2' | 'cards-3' | 'comparison' | 'left-right' | 'principle' | 'closing';
+  layout: 'cover' | 'section' | 'emphasis' | 'question' | 'code' | 'links' | 'steps' | 'bullets' | 'cards' | 'cards-2x2' | 'cards-2' | 'cards-3' | 'comparison' | 'left-right' | 'principle' | 'closing' | 'table' | 'image';
   eyebrow: string;
   title: ReactNode;
   titleLines?: string[];
@@ -20,6 +20,8 @@ export interface SlideData {
   rightTitle?: ReactNode;
   highlight?: string;
   quote?: string;
+  image?: { src: string; alt?: string };
+  table?: { headers: string[]; rows: string[][] };
 }
 
 export interface SlideProps {

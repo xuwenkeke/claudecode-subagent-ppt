@@ -82,3 +82,12 @@ Task dispatch is managed via native TaskCreate/TaskList (dependencies auto-unblo
 | T6 | 提取 PDF 内容结构 | researcher | complete | .plans/subagent-ppt/researcher/extract-pdf-content/task_plan.md |
 | T7 | 基于 PDF 重新制作 deck | frontend-dev | complete | .plans/subagent-ppt/frontend-dev/task-remake-from-pdf/task_plan.md |
 | T8 | 审查新 deck | reviewer | complete | .plans/subagent-ppt/reviewer/review-deck-from-pdf/task_plan.md |
+| T9 | 新增 Agent Teams 章节 | frontend-dev | complete | .plans/subagent-ppt/frontend-dev/task-agent-teams-chapter/task_plan.md |
+| T10 | 审查 Agent Teams 章节 | reviewer | complete | .plans/subagent-ppt/reviewer/review-agent-teams-chapter/task_plan.md |
+
+## 9. Agent Teams 章节变更
+
+- 插入位置：Slide 23 之后、Closing 之前
+- 新增页数：4 页（章节页 / 核心特征 / 对比表 / 架构图）
+- 新增布局：`table`、`image`
+- 会话计划：`.plans/subagent-ppt/session-1-agent-teams-plan.md`

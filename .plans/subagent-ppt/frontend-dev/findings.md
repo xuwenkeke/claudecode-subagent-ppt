@@ -23,3 +23,10 @@
 - Plan: [task_plan.md](task-remake-from-pdf/task_plan.md)
 - Report: [findings.md](task-remake-from-pdf/findings.md)
 - Summary: 基于 PDF 25 页内容重新制作 deck，build 通过、无 console error、本地预览正常
+
+## task-agent-teams-chapter
+
+- Status: complete
+- Plan: [task_plan.md](task-agent-teams-chapter/task_plan.md)
+- Report: [findings.md](task-agent-teams-chapter/findings.md)
+- Summary: 新增 PART 6 - Agent Teams 章节，含 table/image 布局，build 通过、无溢出

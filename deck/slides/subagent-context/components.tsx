@@ -329,6 +329,71 @@ const BulletsLayout = ({ data }: SlideProps) => (
   </div>
 );
 
+const TableLayout = ({ data }: SlideProps) => {
+  const table = data.table || { headers: [], rows: [] };
+  const colCount = table.headers.length || 1;
+  return (
+    <div style={fill}>
+      <Style />
+      <Glow {...getGlowParams(data.title, 'table')} />
+      <div style={{ padding: '140px 160px 0' }}>
+        <Eyebrow>{data.eyebrow}</Eyebrow>
+        <h2 className="rc-fadeup" style={{ fontSize: 72, fontWeight: 800, margin: '28px 0 48px', lineHeight: 1.1, letterSpacing: '-0.02em', maxWidth: 1500, animationDelay: '120ms' }}>{data.title}</h2>
+        <div className="rc-fadeup" style={{ animationDelay: '200ms' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: `repeat(${colCount}, 1fr)`, border: `1px solid ${palette.border}`, borderRadius: 'var(--osd-radius)', overflow: 'hidden', background: palette.surface }}>
+            {table.headers.map((h, i) => (
+              <div key={i} style={{ padding: '22px 28px', background: palette.surfaceHi, borderBottom: `1px solid ${palette.border}`, borderRight: i < colCount - 1 ? `1px solid ${palette.border}` : undefined, fontSize: 26, fontWeight: 700, color: 'var(--osd-accent)', textAlign: i === 0 ? 'left' : 'center' }}>
+                {h}
+              </div>
+            ))}
+            {table.rows.map((row, rowIndex) => (
+              row.map((cell, cellIndex) => (
+                <div
+                  key={`${rowIndex}-${cellIndex}`}
+                  style={{
+                    padding: '22px 28px',
+                    borderBottom: rowIndex < table.rows.length - 1 ? `1px solid ${palette.border}` : undefined,
+                    borderRight: cellIndex < colCount - 1 ? `1px solid ${palette.border}` : undefined,
+                    fontSize: 24,
+                    lineHeight: 1.5,
+                    color: cellIndex === 0 ? palette.text : palette.muted,
+                    fontWeight: cellIndex === 0 ? 600 : 400,
+                    textAlign: cellIndex === 0 ? 'left' : 'center',
+                  }}
+                >
+                  {cell}
+                </div>
+              ))
+            ))}
+          </div>
+        </div>
+      </div>
+      <Footer />
+    </div>
+  );
+};
+
+const ImageLayout = ({ data }: SlideProps) => (
+  <div style={fill}>
+    <Style />
+    <Glow {...getGlowParams(data.title, 'image')} />
+    <div style={{ padding: '140px 160px 0', display: 'flex', flexDirection: 'column', alignItems: 'center', height: '100%' }}>
+      <Eyebrow>{data.eyebrow}</Eyebrow>
+      <h2 className="rc-fadeup" style={{ fontSize: 72, fontWeight: 800, margin: '28px 0 48px', lineHeight: 1.1, letterSpacing: '-0.02em', maxWidth: 1500, textAlign: 'center', animationDelay: '120ms' }}>{data.title}</h2>
+      {data.image && (
+        <div className="rc-fadeup" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', paddingBottom: 140, animationDelay: '200ms' }}>
+          <img
+            src={data.image.src}
+            alt={data.image.alt || ''}
+            style={{ maxWidth: 1600, maxHeight: 720, width: 'auto', height: 'auto', objectFit: 'contain', borderRadius: 'var(--osd-radius)', border: `1px solid ${palette.border}` }}
+          />
+        </div>
+      )}
+    </div>
+    <Footer />
+  </div>
+);
+
 export const Slide = ({ data }: SlideProps) => {
   const { layout } = data;
   if (layout === 'cover') {
@@ -388,6 +453,8 @@ export const Slide = ({ data }: SlideProps) => {
   if (layout === 'closing') return <ClosingLayout data={data} />;
   if (layout === 'emphasis') return <EmphasisLayout data={data} />;
   if (layout === 'question') return <QuestionLayout data={data} />;
+  if (layout === 'table') return <TableLayout data={data} />;
+  if (layout === 'image') return <ImageLayout data={data} />;
   return <BulletsLayout data={data} />;
 };
 

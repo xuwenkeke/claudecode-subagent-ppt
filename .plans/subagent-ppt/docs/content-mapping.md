@@ -1,6 +1,6 @@
 # subagent-ppt - Content Mapping
 
-> 25 slides → source: `ref/ClaudeCode Subagent 使用经验分享.pdf`.
+> 29 slides → source: `ref/ClaudeCode Subagent 使用经验分享.pdf` + Agent Teams 扩展章节。
 
 | Slide | Title | Section |
 |-------|-------|---------|
@@ -27,5 +27,9 @@
 | 21 | 成本意识：Subagent 不是“免费分身” | 五 |
 | 22 | 主动引导并行 | 五 |
 | 23 | 决策框架：我的上下文预算，到底该怎么花？ | 五 |
-| 24 | 总结：上下文管理的艺术 | 五 |
-| 25 | Q&A & 资源 | 收尾 |
+| 24 | Agent Teams：从 SubAgent 到团队协作 | 六 |
+| 25 | Agent Teams 的核心特征 | 六 |
+| 26 | Subagents vs Agent Teams | 六 |
+| 27 | Subagents vs Agent Teams 架构对比 | 六 |
+| 28 | 总结：上下文管理的艺术 | 收尾 |
+| 29 | Q&A & 资源 | 收尾 |

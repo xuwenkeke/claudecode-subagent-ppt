@@ -9,8 +9,8 @@ deck/
   node_modules/            # installed dependencies
   slides/
     getting-started/       # sample slide from CLI scaffold (do not modify)
-    subagent-context/      # our 25-page deck
-      index.tsx            # entry: design, meta, 25 Page components
+    subagent-context/      # our 29-page deck
+      index.tsx            # entry: design, meta, 29 Page components
   open-slide.config.ts     # empty config
   package.json             # @open-slide/core + react + vite
   tsconfig.json
