@@ -30,3 +30,10 @@
 - Plan: [task_plan.md](task-agent-teams-chapter/task_plan.md)
 - Report: [findings.md](task-agent-teams-chapter/findings.md)
 - Summary: 新增 PART 6 - Agent Teams 章节，含 table/image 布局，build 通过、无溢出
+
+## task-agent-teams-code-fix
+
+- Status: in_progress
+- Plan: [task_plan.md](task-agent-teams-code-fix/task_plan.md)
+- Report: [findings.md](task-agent-teams-code-fix/findings.md)
+- Summary: 修复 code-reviewer 发现的 2 MEDIUM + 2 LOW 问题

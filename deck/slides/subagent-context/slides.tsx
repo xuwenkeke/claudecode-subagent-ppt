@@ -356,7 +356,7 @@ prompt: |
     eyebrow: 'PART 6',
     title: 'Subagents vs Agent Teams',
     table: {
-      headers: ['维度', 'Subagents', 'Agent teams'],
+      headers: ['维度', 'Subagents', 'Agent Teams'],
       rows: [
         ['Context', '自己的 context window；结果返回给调用者', '自己的 context window；完全独立'],
         ['通信', '仅向主代理报告结果', '队友直接相互发送消息'],

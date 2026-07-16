@@ -332,6 +332,11 @@ const BulletsLayout = ({ data }: SlideProps) => (
 const TableLayout = ({ data }: SlideProps) => {
   const table = data.table || { headers: [], rows: [] };
   const colCount = table.headers.length || 1;
+  if (process.env.NODE_ENV !== 'production') {
+    table.rows.forEach((r, i) => {
+      if (r.length !== colCount) console.warn(`[TableLayout] row ${i} has ${r.length} cells, expected ${colCount}`);
+    });
+  }
   return (
     <div style={fill}>
       <Style />
@@ -342,16 +347,17 @@ const TableLayout = ({ data }: SlideProps) => {
         <div className="rc-fadeup" style={{ animationDelay: '200ms' }}>
           <div style={{ display: 'grid', gridTemplateColumns: `repeat(${colCount}, 1fr)`, border: `1px solid ${palette.border}`, borderRadius: 'var(--osd-radius)', overflow: 'hidden', background: palette.surface }}>
             {table.headers.map((h, i) => (
-              <div key={i} style={{ padding: '22px 28px', background: palette.surfaceHi, borderBottom: `1px solid ${palette.border}`, borderRight: i < colCount - 1 ? `1px solid ${palette.border}` : undefined, fontSize: 26, fontWeight: 700, color: 'var(--osd-accent)', textAlign: i === 0 ? 'left' : 'center' }}>
+              <div key={i} style={{ padding: '22px 32px', background: palette.surfaceHi, borderBottom: `1px solid ${palette.border}`, borderRight: i < colCount - 1 ? `1px solid ${palette.border}` : undefined, fontSize: 26, fontWeight: 700, color: 'var(--osd-accent)', textAlign: i === 0 ? 'left' : 'center' }}>
                 {h}
               </div>
             ))}
+            {/* 当前为静态展示数据，运行期不会增删行；如改为动态数据请替换为业务 key */}
             {table.rows.map((row, rowIndex) => (
               row.map((cell, cellIndex) => (
                 <div
                   key={`${rowIndex}-${cellIndex}`}
                   style={{
-                    padding: '22px 28px',
+                    padding: '22px 32px',
                     borderBottom: rowIndex < table.rows.length - 1 ? `1px solid ${palette.border}` : undefined,
                     borderRight: cellIndex < colCount - 1 ? `1px solid ${palette.border}` : undefined,
                     fontSize: 24,

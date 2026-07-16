@@ -85,6 +85,9 @@ Task dispatch is managed via native TaskCreate/TaskList (dependencies auto-unblo
 | T9 | 新增 Agent Teams 章节 | frontend-dev | complete | .plans/subagent-ppt/frontend-dev/task-agent-teams-chapter/task_plan.md |
 | T10 | 审查 Agent Teams 章节 | reviewer | complete | .plans/subagent-ppt/reviewer/review-agent-teams-chapter/task_plan.md |
 
+| T11 | 代码审查 Agent Teams 章节 | reviewer-2 | in_progress | .plans/subagent-ppt/reviewer/review-agent-teams-code/task_plan.md |
+| T12 | 修复代码审查发现的问题 | frontend-dev | pending | .plans/subagent-ppt/frontend-dev/task-agent-teams-code-fix/task_plan.md |
+
 ## 9. Agent Teams 章节变更
 
 - 插入位置：Slide 23 之后、Closing 之前

@@ -41,3 +41,10 @@
 - Report: [findings.md](review-agent-teams-chapter/findings.md)
 - Verdict: [WARN]
 - Summary: 内容 1:1 完整映射、构建通过、无 CRITICAL/HIGH；2 个 MEDIUM 文档滞后（architecture.md 仍写 25-page）
+
+## review-agent-teams-code
+
+- Status: complete
+- Report: [findings.md](review-agent-teams-code/findings.md)
+- Verdict: [OK]
+- Summary: 2 MEDIUM + 2 LOW，无 CRITICAL/HIGH；index-as-key 注释 + 列数校验 + Agent Teams 大小写 + 内边距对齐
